@@ -278,6 +278,12 @@ Both ESP32-CAM devices transmitted RTSP video streams to the go2rtc server. The 
 *System architecture of the implemented ESP32-CAM RTSP streaming and performance evaluation system.*
 
 
+![Physical experimental setup](docs/images/IMG_3855.jpeg)
+
+*Physical experimental setup used for the performance evaluation of two ESP32-CAM devices.*
+
+
+
 #### Camera Settings
 
 The following camera settings were maintained throughout the formal experiments:
