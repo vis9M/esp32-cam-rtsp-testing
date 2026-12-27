@@ -948,3 +948,33 @@ Potential areas for further investigation include:
 
 The implemented system, measurement script and experimental methodology can serve as a starting point for future research and development within the AIoT Garage.
 
+
+## Thesis
+
+This project was completed as part of the following Bachelor of Engineering thesis:
+
+**Performance Evaluation of Multiple ESP32-CAM Devices in an RTSP Streaming System**
+
+- Author: Visal Samarakoon
+- Institution: Metropolia University of Applied Sciences
+- Degree Programme: Information Technology
+- Major: Smart IoT Systems
+- Year: 2026
+
+The full thesis is publicly available on Theseus:
+
+[Read the full thesis](https://urn.fi/URN:NBN:fi:amk-2026121644572)
+
+## Acknowledgements
+
+This project was carried out in collaboration with the AIoT Garage at Metropolia University of Applied Sciences.
+
+The repository is intended to support future research, development and experimentation involving embedded camera systems and multi-camera video streaming.
+
+## Third-Party Software
+
+- [ESP32CAM-RTSP](https://github.com/rzeldent/esp32cam-rtsp)
+- [go2rtc](https://github.com/AlexxIT/go2rtc)
+- [Arduino-ESP32](https://github.com/espressif/arduino-esp32)
+
+
