@@ -24,11 +24,9 @@ This repository documents the hardware setup, firmware configuration, implementa
 | ESP32-CAM-MB | 2 | USB programming and development board |
 
 
-
 ![ESP32-CAM hardware](docs/images/IMG_3832.jpeg)
 
 *ESP32-CAM hardware used in the project.*
-
 
 
 ## Development Setup
@@ -250,6 +248,10 @@ Both camera streams were successfully accessed through the go2rtc web interface.
 
 This confirmed that the ESP32-CAM RTSP streams could be received and accessed through the central AIoT Garage streaming system.
 
+
+![Simultaneous go2rtc camera streams](docs/images/dual_go2rtc_streaming.png)
+
+*Simultaneous video streaming from two ESP32-CAM devices through the go2rtc web interface.*
 
 
 ## Performance Evaluation
