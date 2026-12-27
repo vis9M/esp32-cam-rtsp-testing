@@ -541,6 +541,45 @@ The following table summarises the mean performance metric values obtained durin
 No WebSocket connection interruptions were recorded during the formal experiments.
 
 
+#### Received Frame Rate
+
+![Received frame rate comparison](results/graphs/fps_comparison.png)
+
+*Comparison of mean received frame rates under independent and simultaneous camera operation.*
+
+#### Estimated End-to-End Latency
+
+![Estimated latency comparison](results/graphs/latency_comparison.png)
+
+*Comparison of mean estimated end-to-end latency under independent and simultaneous camera operation.*
+
+#### JPEG Payload Data Rate
+
+![JPEG payload data rate comparison](results/graphs/data_rate_comparison.png)
+
+*Comparison of mean JPEG payload data rates under independent and simultaneous camera operation.*
+
+#### Frame Arrival Stability
+
+![Frame arrival stability comparison](results/graphs/frame_stability_comparison.png)
+
+*Comparison of mean frame arrival interval standard deviations under independent and simultaneous camera operation.*
+
+
+### Key Findings
+
+- Both ESP32-CAM devices maintained mean received frame rates close to the nominal 5 FPS during simultaneous operation.
+- Mean estimated end-to-end latency increased for both cameras during simultaneous operation.
+- Both cameras exhibited increased mean JPEG payload data rates.
+- Frame arrival intervals became less consistent during simultaneous operation.
+- Camera 0 experienced greater performance degradation than Camera 1, particularly in terms of latency and frame arrival stability.
+- No WebSocket connection interruptions were recorded during the formal experiments.
+
+The experimental results demonstrate the feasibility of simultaneous video streaming from two ESP32-CAM devices under the evaluated conditions, despite the observed performance degradation.
+
+The implemented prototype and measurement methodology provide a foundation for further development and scalability investigations within the AIoT Garage.
+
+
 ## Troubleshooting and Challenges
 
 The following problems were encountered while progressing through different stages in this project. The solutions and verification steps are documented to make the setup easier to reproduce. 
