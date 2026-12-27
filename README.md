@@ -521,6 +521,12 @@ Unrounded metric values were used when calculating percentage changes to minimis
 Tables and graphs were prepared to compare streaming performance between the experimental configurations.
 
 
+The Excel workbook used for processing, analysing and visualising the experimental data is available at:
+
+[ESP32-CAM Performance Evaluation Workbook](data/ESP32_CAM_Performance_Evaluation.xlsx)
+
+
+
 ### Experimental Results
 
 A total of nine formal experimental runs were conducted, resulting in twelve individual camera measurements across the three experimental configurations.
