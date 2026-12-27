@@ -24,7 +24,7 @@ This repository documents the hardware setup, firmware configuration, implementa
 | ESP32-CAM-MB | 2 | USB programming and development board |
 
 
-![ESP32-CAM hardware](docs/images/esp32cam_hardware.jpg)
+![ESP32-CAM hardware](docs/images/esp32cam_hardware.jpeg)
 
 *ESP32-CAM development board, OV2640 camera module and ESP32-CAM-MB programming board used in the project.*
 
