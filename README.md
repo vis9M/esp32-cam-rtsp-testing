@@ -336,6 +336,97 @@ Frame arrival timestamps were obtained using `performance.now()`, while payload 
 The collected frame-level data were exported in CSV format for subsequent analysis using Microsoft Excel.
 
 
+#### Measurement Script
+
+The JavaScript measurement script developed and used during the formal experiments is available at:
+
+[`scripts/measurement.js`](scripts/measurement.js)
+
+The script monitors an existing WebSocket connection carrying MJPEG video without establishing an additional video stream.
+
+The main functionalities of the script include:
+
+- Scheduled measurement start using a specified timestamp
+- Fixed measurement duration of 300 seconds
+- JPEG frame identification using SOI and EOI markers
+- Frame arrival timestamp recording
+- JPEG payload size recording
+- Frame arrival interval calculations
+- Sample standard deviation calculations
+- Detection of frame arrival intervals exceeding one second
+- Detection of WebSocket connection interruptions
+- Recording of unrecognised binary messages
+- Generation of measurement summaries
+- Generation of frame-level CSV data
+
+The scheduled starting timestamp allows measurements from multiple camera streams to be initiated at approximately the same time.
+
+
+#### Running the Measurement Script
+
+1. Open the required camera stream through the go2rtc web interface in Google Chrome.
+2. Open Chrome Developer Tools.
+3. Identify the existing WebSocket connection carrying the MJPEG stream.
+4. Obtain a reference to the WebSocket object and store it as a temporary variable named `temp1`.
+5. Open the JavaScript measurement script.
+6. Replace `REPLACE_WITH_START_TIME` with a valid future timestamp in ISO 8601 format.
+7. Execute the script in the Chrome Developer Tools Console.
+8. Wait until the scheduled measurement begins.
+9. Allow the measurement to run for 300 seconds.
+10. Retrieve the measurement summary and raw CSV data after completion.
+
+Example timestamp configuration:
+
+```javascript
+const startAt = Date.parse("2026-12-10T12:30:00+02:00");
+```
+
+The timestamp above is an illustrative example and must be replaced with a valid future timestamp before execution.
+
+For simultaneous camera measurements, execute the script separately for each camera stream using the same scheduled starting timestamp.
+
+> **Note:** For simultaneous camera measurements, use separate browser tabs or execution contexts for each camera. The measurement summary and raw CSV variables are overwritten when another measurement completes within the same execution context.
+
+The measurement duration is configured in milliseconds:
+
+```javascript
+const duration = 300000;
+```
+
+The WebSocket connection must remain open throughout the measurement period.
+
+
+#### Exporting Measurement Data
+
+After the measurement is completed, the calculated performance metrics are displayed in the Developer Tools Console.
+
+The measurement summary can be copied to the clipboard using:
+
+```javascript
+copy(JSON.stringify(window.measurementSummary, null, 2));
+```
+
+The raw frame-level measurement data can be copied using:
+
+```javascript
+copy(window.measurementRawCSV);
+```
+
+The copied raw data can then be saved as a CSV file and imported into Microsoft Excel for further analysis.
+
+The CSV file contains the following columns:
+
+| Column | Description |
+|---|---|
+| frame_number | Sequential received JPEG frame number |
+| arrival_time_ms | Frame arrival time relative to measurement start |
+| interval_ms | Time since the previous received JPEG frame |
+| bytes | JPEG payload size in bytes |
+
+The first frame does not have a preceding frame arrival interval, so its interval field is left empty.
+
+The measurement summary and raw data should be saved separately for each camera and experimental run before starting another measurement.
+
 #### Received Frame Rate (FPS)
 
 The received frame rate was calculated by dividing the total number of recognised JPEG frames by the measurement duration.
@@ -428,6 +519,27 @@ Where:
 Unrounded metric values were used when calculating percentage changes to minimise rounding errors.
 
 Tables and graphs were prepared to compare streaming performance between the experimental configurations.
+
+
+### Experimental Results
+
+A total of nine formal experimental runs were conducted, resulting in twelve individual camera measurements across the three experimental configurations.
+
+The following table summarises the mean performance metric values obtained during independent and simultaneous camera operation.
+
+| Performance metric | Camera | Independent | Simultaneous | Relative change |
+|---|---|---:|---:|---:|
+| Received frame rate (FPS) | Camera 0 | 4.966 | 4.766 | -4.03% |
+| Received frame rate (FPS) | Camera 1 | 4.944 | 4.886 | -1.19% |
+| Estimated latency (ms) | Camera 0 | 345.54 | 436.81 | +26.42% |
+| Estimated latency (ms) | Camera 1 | 348.41 | 364.70 | +4.68% |
+| JPEG payload data rate (kbps) | Camera 0 | 358.23 | 393.55 | +9.86% |
+| JPEG payload data rate (kbps) | Camera 1 | 402.21 | 459.91 | +14.34% |
+| Frame interval standard deviation (ms) | Camera 0 | 10.89 | 45.83 | +320.83% |
+| Frame interval standard deviation (ms) | Camera 1 | 24.62 | 33.51 | +36.12% |
+
+No WebSocket connection interruptions were recorded during the formal experiments.
+
 
 ## Troubleshooting and Challenges
 
