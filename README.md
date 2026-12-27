@@ -25,7 +25,7 @@ This repository documents the hardware setup, firmware configuration, implementa
 
 
 
-![ESP32-CAM hardware](docs/images/esp32cam_hardware.jpeg)
+![ESP32-CAM hardware](docs/images/IMG_3832.jpeg)
 
 *ESP32-CAM hardware used in the project.*
 
