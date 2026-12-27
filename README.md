@@ -526,6 +526,11 @@ The Excel workbook used for processing, analysing and visualising the experiment
 [ESP32-CAM Performance Evaluation Workbook](data/ESP32_CAM_Performance_Evaluation.xlsx)
 
 
+The original frame-level measurement data and the Excel workbook used for data analysis are available in the [data](data/) directory.
+
+The complete collection of experimental evidence and latency measurement screenshots is retained separately.
+
+
 
 ### Experimental Results
 
