@@ -900,20 +900,6 @@ Camera init failed with error 0xffffffff
 4. Tested the failing replacement camera (`XRZ0F3M-V240-V2.0`) on both ESP32-CAM boards.
 5. Observed the same camera initialization error on both boards.
 
-**Findings:**
-
-Both ESP32-CAM boards were able to operate the known-working camera module. The initialization failure followed the second replacement camera when it was moved between boards.
-
-This suggests that the second replacement camera module may be defective or incompatible, rather than the ESP32-CAM boards being faulty.
-
-**Solution / Current status:**
-
-A new OV2640 camera module was ordered to replace the failing module. Delivery is expected by 30 November 2026.
-
-**Verification pending:**
-
-Once the replacement arrives, its initialization and RTSP streaming functionality will be tested before proceeding with simultaneous two-camera performance measurements.
-
 **Lesson learned:**
 
 Camera ribbon cables and connectors should be handled carefully, with power disconnected during installation or removal. When camera initialization fails, swapping camera modules between known-working boards can help isolate whether the problem originates from the camera module or the ESP32-CAM board.
