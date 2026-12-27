@@ -1,22 +1,58 @@
 # ESP32-CAM RTSP Performance Testing
 
-Performance evaluation of multiple ESP32-CAM devices
-in an RTSP streaming system.
+This project was carried out as part of a Bachelor of Engineering thesis in Information Technology, majoring in Smart IoT Systems, at Metropolia University of Applied Sciences in collaboration with the AIoT Garage.
+
+The objective of the project was to investigate how the simultaneous operation of multiple ESP32-CAM devices affects the performance of an RTSP-based video streaming system.
+
+Two ESP32-CAM devices were integrated with the go2rtc streaming application, and their performance was evaluated under independent and simultaneous streaming conditions.
+
+The performance evaluation focused on four metrics:
+
+- Received frame rate (FPS)
+- Estimated end-to-end latency
+- JPEG payload data rate
+- Frame arrival stability
+
+This repository documents the hardware setup, firmware configuration, implementation process, troubleshooting, experimental methodology and performance evaluation. It is intended to support reproducibility and future development within the AIoT Garage.
 
 ## Hardware
 
-- ESP32-CAM
-- OV2640 camera
-- ESP32-CAM-MB programmer/development board
+| Component | Quantity | Specifications |
+|---|---:|---|
+| ESP32-CAM | 2 | Dual-core ESP32, 240 MHz, 4 MB PSRAM, 4 MB flash |
+| OV2640 camera | 2 | 2 MP CMOS image sensor |
+| ESP32-CAM-MB | 2 | USB programming and development board |
+
 
 ## Development Setup
 
+### Firmware Development
+
 - Arduino IDE 2.3.10
 - ESP32 board package by Espressif Systems
+- Visual Studio Code
+- PlatformIO extension
 - Board configuration: AI Thinker ESP32-CAM
+- PlatformIO environment: `esp32cam_ai_thinker`
 - Serial baud rate: 115200
 - Camera model: OV2640
+
+### Streaming Environment
+
+- RTSP firmware: [ESP32CAM-RTSP](https://github.com/rzeldent/esp32cam-rtsp)
+- Streaming application: [go2rtc](https://github.com/AlexxIT/go2rtc)
+- go2rtc version: 1.9.14
+- VLC Media Player
+- Google Chrome
 - Wi-Fi: 2.4 GHz
+
+### Performance Evaluation
+
+- JavaScript-based measurement script
+- Google Chrome Developer Tools
+- Microsoft Excel
+- Digital stopwatch
+
 
 ## Progress
 
@@ -38,11 +74,21 @@ in an RTSP streaming system.
 - [x] Connect cameras to AIoT Garage network
 - [x] Integrate camera streams with go2rtc
 
+
 ### Stage 4 - Performance testing
-- [ ] FPS
-- [ ] Latency
-- [ ] Bandwidth
-- [ ] Stability
+
+- [x] Define experimental configurations
+- [x] Develop measurement script
+- [x] Conduct preliminary experiments
+- [x] Conduct formal performance experiments
+- [x] Measure received frame rate (FPS)
+- [x] Estimate end-to-end latency
+- [x] Measure JPEG payload data rate
+- [x] Evaluate frame arrival stability
+- [x] Analyse experimental data
+- [x] Visualise and compare results
+- [x] Document findings and limitations
+
 
 ## Basic Camera Test
 
@@ -56,9 +102,9 @@ After the initial test, the `CameraWebServer` example included with the ESP32 Ar
 
 The ESP32-CAM was configured using the `CAMERA_MODEL_AI_THINKER` camera configuration and connected to a 2.4 GHz Wi-Fi network.
 
-After successfull establishment of connection, the ESP32-CAM received a local IP address. The camera web interface was accessed from the laptop connected to the same network. 
+After successfully connecting to the network, the ESP32-CAM received a local IP address. The camera web interface was accessed from the laptop connected to the same network. 
 
-Live video from the OV2640 camera was successfully viewed in the browser. This confirmed that the ESP32-CAM, OV2640 camera, Wi-Fi connection and video straming were functioning correclty beofre beginning RTSP testing.
+Live video from the OV2640 camera was successfully viewed in the browser. This confirmed that the ESP32-CAM, OV2640 camera, Wi-Fi connection and video streaming were functioning correctly before beginning RTSP testing.
 
 ![ESP32-CAM live video stream](docs/images/camera_webserver_livestream.png)
 
@@ -70,7 +116,7 @@ CameraWebServer interface.*
 
 After confirming that the ESP32-CAM, OV2640 camera and Wi-Fi connection were working, RTSP streaming was tested using the open-source [ESP32CAM-RTSP](https://github.com/rzeldent/esp32cam-rtsp) project.
 
-Visual Studio Code with the PlatformIO extension was used to build and upload the RTSP frimware. The PlatformIO environment `esp32cam_ai_thinker` was selected for the ESP32-CAM.
+Visual Studio Code with the PlatformIO extension was used to build and upload the RTSP firmware. The PlatformIO environment `esp32cam_ai_thinker` was selected for the ESP32-CAM.
 
 The firmware was successfully built and uploaded to the ESP32-CAM.
 
@@ -108,7 +154,7 @@ The initial camera settings were kept at their default values:
 
 The ESP32-CAM was then configured to connect to the local Wi-Fi hotspot.
 
-The Wi-Fi SSID and corresponding password were entered in the configuration page while keeping the default camera setting unchanged.
+The Wi-Fi SSID and corresponding password were entered in the configuration page while keeping the default camera settings unchanged.
 
 ![ESP32CAM-RTSP configuration page](docs/images/rtsp_wifi_configuration.png)
 
@@ -147,14 +193,14 @@ This confirmed that the ESP32-CAM could operate as an RTSP streaming camera and 
 
 ### Two-Camera RTSP Test
 
-After successfully testing RTSP stream with a single ESP32-CAM, a second ESP32-CAM was configured with the same RTSP firmware and camera settings.
+After successfully testing RTSP streaming with a single ESP32-CAM, a second ESP32-CAM was configured with the same RTSP firmware and camera settings.
 
 Both ESP32-CAM devices were connected to the same Wi-Fi hotspot and received separate local IP addresses:
 
 - Camera 1: `172.20.10.7`
 - Camera 2: `172.20.10.8`
 
-The laptop was connected to the same Wi-Fi network and the two RTSP stream were opened simultaneously in separate VLC media player windows using:
+The laptop was connected to the same Wi-Fi network and the two RTSP streams were opened simultaneously in separate VLC media player windows using:
 
 - Camera 1: `rtsp://172.20.10.7:554/mjpeg/1`
 - Camera 2: `rtsp://172.20.10.8:554/mjpeg/1`
@@ -197,6 +243,191 @@ Both camera streams were successfully accessed through the go2rtc web interface.
 
 This confirmed that the ESP32-CAM RTSP streams could be received and accessed through the central AIoT Garage streaming system.
 
+
+
+## Performance Evaluation
+
+Following the successful implementation and integration of both ESP32-CAM devices with the AIoT Garage streaming system, experiments were conducted to evaluate the effect of simultaneous camera operation on streaming performance.
+
+### Experimental Setup
+
+The experimental setup consisted of:
+
+- Two ESP32-CAM devices equipped with OV2640 camera modules
+- AIoT Garage 2.4 GHz Wi-Fi network
+- Central server running go2rtc (v1.9.14)
+- Laptop running Google Chrome
+- Custom JavaScript-based measurement script
+- Digital stopwatch for latency estimation
+- Microsoft Excel for data analysis and visualisation
+
+Both ESP32-CAM devices transmitted RTSP video streams to the go2rtc server. The streams were accessed through the go2rtc web interface using Google Chrome.
+
+#### Camera Settings
+
+The following camera settings were maintained throughout the formal experiments:
+
+| Parameter | Configured value |
+|---|---|
+| Resolution | QVGA (320 × 240 pixels) |
+| Image format | JPEG |
+| Frame interval | 200 ms |
+| Nominal frame rate | 5 FPS |
+| JPEG quality parameter | 14 |
+| Brightness | 0 |
+| Contrast | 0 |
+| Saturation | 0 |
+| White balance | Automatic |
+| Exposure control | Automatic |
+| Gain control | Automatic |
+
+Camera positioning, captured scene, wireless network and streaming infrastructure were kept consistent as far as practicable throughout the experiments.
+
+### Experimental Configurations
+
+Three experimental configurations were established to compare independent and simultaneous camera operation.
+
+| Configuration | Camera 0 | Camera 1 | Repetitions | Run identifiers |
+|---|---|---|---:|---|
+| A | Active | Powered off | 3 | A1, A2, A3 |
+| B | Powered off | Active | 3 | B1, B2, B3 |
+| C | Active | Active | 3 | C1, C2, C3 |
+
+Each configuration was repeated three times, resulting in nine experimental runs and twelve individual camera measurements.
+
+#### Experimental Procedure
+
+- Preliminary trial conducted to verify the measurement procedure
+- Preliminary results excluded from the final comparative analysis
+- Warm-up period: 30 seconds before each measurement
+- Measurement duration: 300 seconds per run
+- Total formal measurement duration: 45 minutes
+- Common starting timestamp used for simultaneous camera measurements
+
+The formal experiments were conducted in the following alternating sequence:
+
+`A1 → B1 → C1 → A2 → B2 → C2 → A3 → B3 → C3`
+
+This sequence was selected to reduce the potential influence of changes in experimental conditions over time.
+
+
+### Measurement Methodology
+
+Streaming performance was evaluated at the receiving end of the streaming system using Google Chrome. The go2rtc web interface delivered MJPEG video through WebSocket connections.
+
+A custom JavaScript measurement script was executed in Chrome Developer Tools and attached to the existing WebSocket connection without establishing an additional video stream.
+
+JPEG frames were identified using the following markers:
+
+- Start of Image (SOI): `FF D8`
+- End of Image (EOI): `FF D9`
+
+Each recognised JPEG message was counted as one received frame.
+
+The measurement script recorded:
+
+- Sequential frame number
+- Frame arrival time relative to the measurement start (ms)
+- Interval since the previous frame (ms)
+- JPEG payload size (bytes)
+
+Frame arrival timestamps were obtained using `performance.now()`, while payload sizes were determined using the `byteLength` property.
+
+The collected frame-level data were exported in CSV format for subsequent analysis using Microsoft Excel.
+
+
+#### Received Frame Rate (FPS)
+
+The received frame rate was calculated by dividing the total number of recognised JPEG frames by the measurement duration.
+
+$$
+FPS = \frac{N}{T}
+$$
+
+Where:
+
+- N = Total number of received JPEG frames
+- T = Measurement duration (s)
+
+The measured frame rates were compared against the nominal frame rate of 5 FPS and between independent and simultaneous camera operation.
+
+#### Estimated End-to-End Latency
+
+Latency was estimated using a stopwatch-based visual measurement method.
+
+A digital stopwatch was displayed on the laptop screen, and both ESP32-CAM devices were positioned to capture it. The actual stopwatch and the received video streams were displayed simultaneously.
+
+Screenshots were captured at approximately 30-second intervals during each formal measurement period.
+
+Latency was estimated using:
+
+$$
+L = (t_a - t_v) \times 1000
+$$
+
+Where:
+
+- L = Estimated end-to-end latency (ms)
+- t_a = Actual stopwatch reading (s)
+- t_v = Stopwatch reading visible in the received video stream (s)
+
+#### JPEG Payload Data Rate
+
+The average JPEG payload data rate was calculated using the total size of received JPEG frames over the measurement duration.
+
+$$
+R = \frac{B \times 8}{T \times 1000}
+$$
+
+Where:
+
+- R = Average JPEG payload data rate (kbps)
+- B = Total received JPEG payload size (bytes)
+- T = Measurement duration (s)
+
+This metric represents the JPEG payload data rate rather than the total network bandwidth consumption, as protocol overhead is excluded.
+
+#### Frame Arrival Stability
+
+Streaming stability was evaluated by analysing the intervals between consecutively received JPEG frames.
+
+$$
+\Delta t_i = t_i - t_{i-1}
+$$
+
+The following statistics and indicators were recorded:
+
+- Mean frame arrival interval
+- Minimum frame arrival interval
+- Maximum frame arrival interval
+- Sample standard deviation of frame arrival intervals
+- Number of frame arrival intervals exceeding one second
+- WebSocket connection interruptions
+
+A lower standard deviation indicates more consistent frame delivery, while a higher standard deviation indicates greater variation in frame arrival intervals.
+
+
+### Data Analysis
+
+Microsoft Excel was used to organise, process, analyse and visualise the experimental data.
+
+For each camera, the mean performance metric values across the three repetitions were calculated under independent and simultaneous operation.
+
+The relative percentage change between the two operating conditions was calculated using:
+
+$$
+P = \frac{V_s - V_i}{V_i} \times 100
+$$
+
+Where:
+
+- P = Relative percentage change (%)
+- V_s = Mean metric value during simultaneous operation
+- V_i = Mean metric value during independent operation
+
+Unrounded metric values were used when calculating percentage changes to minimise rounding errors.
+
+Tables and graphs were prepared to compare streaming performance between the experimental configurations.
 
 ## Troubleshooting and Challenges
 
