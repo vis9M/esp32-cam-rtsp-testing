@@ -272,6 +272,12 @@ The experimental setup consisted of:
 
 Both ESP32-CAM devices transmitted RTSP video streams to the go2rtc server. The streams were accessed through the go2rtc web interface using Google Chrome.
 
+
+![System architecture](docs/images/system_architecture.png)
+
+*System architecture of the implemented ESP32-CAM RTSP streaming and performance evaluation system.*
+
+
 #### Camera Settings
 
 The following camera settings were maintained throughout the formal experiments:
