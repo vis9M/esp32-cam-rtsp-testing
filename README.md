@@ -861,6 +861,17 @@ During hardware development, the ribbon cables of the original ESP32-CAM camera 
 
 After installing the replacement modules, one camera worked successfully, while the other, marked `XRZ0F3M-V240-V2.0`, failed during initialization.
 
+**Solution:**
+
+A new OV2640 camera module was obtained to replace the failing camera module.
+
+**Verification:**
+
+The replacement camera module was successfully initialized, and its video streaming functionality was verified.
+
+Both ESP32-CAM devices were subsequently integrated with the AIoT Garage streaming system, allowing the planned simultaneous camera performance experiments to be completed.
+
+
 **Error message:**
 
 ```text
@@ -895,3 +906,34 @@ Once the replacement arrives, its initialization and RTSP streaming functionalit
 **Lesson learned:**
 
 Camera ribbon cables and connectors should be handled carefully, with power disconnected during installation or removal. When camera initialization fails, swapping camera modules between known-working boards can help isolate whether the problem originates from the camera module or the ESP32-CAM board.
+
+
+## Limitations and Future Work
+
+### Limitations
+
+The experimental results should be interpreted considering the following limitations:
+
+- Only two ESP32-CAM devices were evaluated.
+- Experiments were conducted using a single camera configuration, network environment and streaming infrastructure.
+- Each experimental configuration was repeated three times.
+- End-to-end latency was estimated using a stopwatch-based visual measurement method.
+- JPEG payload data rate measurements excluded network protocol overhead.
+- The individual contributions of camera processing, wireless communication, server processing and browser rendering to performance degradation were not isolated.
+
+Therefore, the findings are specific to the evaluated experimental conditions and cannot be directly generalised to larger multi-camera streaming systems.
+
+### Future Work
+
+Potential areas for further investigation include:
+
+- Evaluating simultaneous streaming with three or more ESP32-CAM devices.
+- Investigating the effects of different resolutions, frame rates and JPEG quality settings.
+- Evaluating performance under different wireless network conditions.
+- Developing an automated end-to-end latency measurement method.
+- Monitoring network utilisation and server resource consumption.
+- Conducting longer-duration experiments to evaluate streaming reliability.
+- Investigating the underlying causes of performance degradation during simultaneous camera operation.
+
+The implemented system, measurement script and experimental methodology can serve as a starting point for future research and development within the AIoT Garage.
+
