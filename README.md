@@ -472,7 +472,7 @@ A digital stopwatch was displayed on the laptop screen, and both ESP32-CAM devic
 Screenshots were captured at approximately 30-second intervals during each formal measurement period.
 
 
-![Stopwatch-based latency measurement](docs/images/Screenshot 2026-12-10 181538.png)
+![Stopwatch-based latency measurement](docs/images/latency_measurement.png)
 
 *Example of the stopwatch-based visual method used to estimate end-to-end streaming latency.*
 
